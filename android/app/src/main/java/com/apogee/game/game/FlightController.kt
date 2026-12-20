@@ -323,6 +323,7 @@ class FlightController(save: SaveData, private val sound: SoundEngine?, private 
     }
 
     private fun updateCamera(dt: Double) {
+        if (cam.h <= 1f) return // canvas not measured yet
         val d = f.dominant()
         val up = atan2(f.y - d.cy, f.x - d.cx)
         val rotT = up - PI / 2

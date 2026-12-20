@@ -140,7 +140,8 @@ fun DrawScope.drawMap(f: Flight, pred: Prediction?, mc: MapCam, tm: TextMeasurer
     }
     // rocket marker
     val rp2 = p2s(f.x, f.y)
-    withTransform({ translate(rp2.x, rp2.y); rotateRad(-f.angle.toFloat(), Offset.Zero); scale(density, density, Offset.Zero) }) {
+    val dens = density
+    withTransform({ translate(rp2.x, rp2.y); rotateRad(-f.angle.toFloat(), Offset.Zero); scale(dens, dens, Offset.Zero) }) {
         drawPath(Path().apply { moveTo(9f, 0f); lineTo(-6f, 5f); lineTo(-3f, 0f); lineTo(-6f, -5f); close() }, Color.White)
     }
 }
