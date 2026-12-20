@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apogee</title>
+<meta name="claude:search" content="Apogee is a rocket building and launch game. Stack engines, fuel tanks, fins and parachutes in the hangar, then fly with real orbital physics: drag, max Q, staging, gravity turns and a map view of your trajectory. Earn cash for altitude and milestones like reaching space, orbit and landing on the Moon, and spend it on new parts and upgrades. A space flight sim in the spirit of rocket sandbox games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 2.5 4.5 6 4.5 10v5h-9v-5C7.5 8 9 4.5 12 2z" fill="#e8f1f2"/><path d="M7.5 13l-3 4v2h3zM16.5 13l3 4v2h-3z" fill="#ff5a36"/><path d="M10 19h4l-2 4z" fill="#ffd34a"/></svg>Apogee</div>
+    <nav id="tabs">
+      <button data-tab="hangar" class="on">Hangar</button>
+      <button data-tab="rnd">R&amp;D</button>
+      <button data-tab="records">Records</button>
+    </nav>
+    <div id="cash" title="Funds">$0</div>
+  </header>
+
+  <main id="hangar" class="screen on">
+    <section class="preview">
+      <canvas id="pv"></canvas>
+      <div id="pvinfo"></div>
+    </section>
+    <section class="editor">
+      <div id="editor"></div>
+    </section>
+  </main>
+
+  <main id="rnd" class="screen"><div class="wrap" id="rndBody"></div></main>
+  <main id="records" class="screen"><div class="wrap" id="recBody"></div></main>
+
+  <div id="flight" class="screen">
+    <canvas id="view"></canvas>
+    <div id="hud-tl" class="hud panel"></div>
+    <div id="hud-tc" class="hud"><div id="clock">T+ 00:00</div><div id="warp"></div><div id="status"></div></div>
+    <div id="hud-tr" class="hud">
+      <div id="earn" class="panel">$0</div>
+      <div class="btnrow">
+        <button id="bMap" title="Map view (M)">Map</button>
+        <button id="bMute" title="Sound">Sound</button>
+        <button id="bEnd" class="warn" title="End flight and collect earnings">End flight</button>
+      </div>
+    </div>
+    <div id="hud-bl" class="hud panel"></div>
+    <div id="hud-br" class="hud panel">
+      <canvas id="dial" width="120" height="120"></canvas>
+      <div class="thr">
+        <div class="lbl">Throttle</div>
+        <div id="thrBar"><div id="thrFill"></div></div>
+        <div id="thrVal">100%</div>
+      </div>
+    </div>
+    <div id="touch" class="hud">
+      <button data-hold="left" aria-label="Rotate left">⟲</button>
+      <button data-hold="right" aria-label="Rotate right">⟳</button>
+      <button data-act="thrDown" aria-label="Throttle down">−</button>
+      <button data-act="thrUp" aria-label="Throttle up">+</button>
+      <button data-act="stage" class="big">Stage</button>
+      <button data-act="chute">Chute</button>
+      <button data-act="pro" class="ap">Pro</button>
+      <button data-act="retro" class="ap">Retro</button>
+      <button data-act="warpDown" aria-label="Slower time">«</button>
+      <button data-act="warpUp" aria-label="Faster time">»</button>
+    </div>
+    <div id="keys" class="hud">A/D steer · W/S throttle · Z full · X cut · Space stage · P chute · M map · , . warp · R/F hold pro/retro · T free</div>
+    <div id="toasts"></div>
+  </div>
+
+  <div id="modal" hidden></div>
+</div>
+<script src="js/parts.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
