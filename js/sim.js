@@ -199,8 +199,10 @@
         f.landedOn = null;
         f.events.push({ type: 'liftoff', body: body.id });
       } else {
-        f.x = c.x + n.x * body.R; f.y = c.y + n.y * body.R;
-        f.vx = cv.x; f.vy = cv.y; f.omega = 0; f.angle = Math.atan2(n.y, n.x);
+        // Place the craft where the body will be at the end of this step.
+        const c1 = onMoon ? moonPos(t + h) : c, cv1 = onMoon ? moonVel(t + h) : cv;
+        f.x = c1.x + n.x * body.R; f.y = c1.y + n.y * body.R;
+        f.vx = cv1.x; f.vy = cv1.y; f.omega = 0; f.angle = Math.atan2(n.y, n.x);
         f.t += h;
         return;
       }
